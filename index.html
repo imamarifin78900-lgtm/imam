@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPP Warung pecel ayam - Sistem Manajemen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2a8107e0;
+            --secondary: #05700ac0;
+            --accent: #ffffff;
+            --dark: lab(0% 0 0 / 0.829);
+            --light: hsla(64, 91%, 47%, 0.938);
+            --success: #0ef56e;
+            --danger: #8d2317e1;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 50px 50px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(226, 220, 220, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(211, 84, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--dark) 0%, #34495e 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #c0392b 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #229954 100%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #a50808;
+            margin-top: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--dark) 0%, #34495e 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-tag {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .profit-positive {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .profit-negative {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .menu-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .menu-details h4 {
+            margin: 0;
+            color: var(--dark);
+        }
+
+        .menu-details p {
+            margin: 5px 0 0 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: var(--danger);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid var(--danger);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(211, 84, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 35px rgba(211, 84, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .dashboard { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .edit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #d68910;
+            transform: scale(1.1);
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, var(--dark) 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .summary-card .stat-box {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--accent);
+        }
+
+        .summary-card .stat-value {
+            color: var(--accent);
+        }
+
+        .summary-card .stat-label {
+            color: rgba(255,255,255,0.8);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍗 Warung Pecel Ayam</h1>
+    <p class="subtitle">Sistem Manajemen HPP & Keuangan Digital</p>
+</header>
+
+<div class="container">
+    <div id="alertContainer"></div>
+
+    <div class="dashboard">
+        <!-- Ringkasan Keuangan -->
+        <div class="card summary-card" style="grid-column: 1 / -1;">
+            <div class="card-title">
+                <span class="icon">📊</span>
+                Ringkasan Keuangan Hari Ini
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-value" id="totalRevenue">Rp 0</span>
+                    <div class="stat-label">Total Penjualan</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="totalCost">Rp 0</span>
+                    <div class="stat-label">Total HPP</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="totalProfit">Rp 0</span>
+                    <div class="stat-label">Keuntungan Bersih</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="profitMargin">0%</span>
+                    <div class="stat-label">Margin Keuntungan</div>
+                </div>
+            </div>
+            <div class="progress-bar" style="margin-top: 20px; background: rgba(255,255,255,0.2);">
+                <div class="progress-fill" id="profitProgress" style="width: 0%; background: linear-gradient(90deg, #f39c12, #e67e22);"></div>
+            </div>
+        </div>
+
+        <!-- Input Bahan Baku -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🥘</span>
+                Input Bahan Baku
+            </div>
+            <form id="bahanForm">
+                <div class="form-group">
+                    <label>Nama Bahan</label>
+                    <input type="text" id="namaBahan" placeholder="Contoh: Ayam, Sambal, Nasi..." required>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah (Unit)</label>
+                    <input type="number" id="jumlahBahan" placeholder="Jumlah unit" required min="1">
+                </div>
+                <div class="form-group">
+                    <label>Satuan</label>
+                    <select id="satuanBahan">
+                        <option value="kg">Kilogram (kg)</option>
+                        <option value="liter">Liter</option>
+                        <option value="pcs">Pieces (pcs)</option>
+                        <option value="bungkus">Bungkus</option>
+                        <option value="ikat">Ikat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Harga Total (Rp)</label>
+                    <input type="number" id="hargaBahan" placeholder="Total harga pembelian" required min="0">
+                </div>
+                <button type="submit" class="btn">Tambah Bahan Baku</button>
+            </form>
+        </div>
+
+        <!-- Menu & HPP -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🍽️</span>
+                Menu & Perhitungan HPP
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('menu')">Menu</button>
+                <button class="tab" onclick="switchTab('hpp')">Kalkulator HPP</button>
+            </div>
+            
+            <div id="menuTab" class="tab-content active">
+                <div id="menuList"></div>
+                <button class="btn btn-secondary" onclick="openModal('menuModal')" style="margin-top: 15px;">
+                    + Tambah Menu Baru
+                </button>
+            </div>
+
+            <div id="hppTab" class="tab-content">
+                <form id="hppForm">
+                    <div class="form-group">
+                        <label>Pilih Menu</label>
+                        <select id="menuSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Porsi Terjual</label>
+                        <input type="number" id="porsiTerjual" placeholder="Jumlah porsi" min="1" required>
+                    </div>
+                    <button type="submit" class="btn">Hitung & Catat Penjualan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Daftar Bahan Baku -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <div class="card-title">
+                <span class="icon">📋</span>
+                Daftar Bahan Baku & Stok
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Bahan</th>
+                            <th>Jumlah</th>
+                            <th>Satuan</th>
+                            <th>Harga/Unit</th>
+                            <th>Total Nilai</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bahanTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Riwayat Penjualan -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <div class="card-title">
+                <span class="icon">📈</span>
+                Riwayat Penjualan & Analisis
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Menu</th>
+                            <th>Porsi</th>
+                            <th>HPP/Porsi</th>
+                            <th>Harga Jual</th>
+                            <th>Total HPP</th>
+                            <th>Total Jual</th>
+                            <th>Keuntungan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="penjualanTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Action Button -->
+<button class="floating-btn" onclick="openModal('quickSaleModal')" title="Penjualan Cepat">
+    ⚡
+</button>
+
+<!-- Modal Tambah Menu -->
+<div id="menuModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('menuModal')">&times;</span>
+        <h2>Tambah Menu Baru</h2>
+        <form id="menuForm">
+            <div class="form-group">
+                <label>Nama Menu</label>
+                <input type="text" id="namaMenu" placeholder="Contoh: Pecel Ayam Komplit" required>
+            </div>
+            <div class="form-group">
+                <label>Harga Jual (Rp)</label>
+                <input type="number" id="hargaJual" placeholder="Harga jual per porsi" required min="0">
+            </div>
+            <div class="form-group">
+                <label>Bahan Baku (pisahkan dengan koma)</label>
+                <input type="text" id="bahanMenu" placeholder="Contoh: Ayam,Nasi,Sambal,Lalapan" required>
+            </div>
+            <div class="form-group">
+                <label>Takaran per Porsi (pisahkan dengan koma, sesuai urutan bahan)</label>
+                <input type="text" id="takaranMenu" placeholder="Contoh: 0.25,1,0.1,1 (dalam satuan bahan)" required>
+            </div>
+            <button type="submit" class="btn">Simpan Menu</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Penjualan Cepat -->
+<div id="quickSaleModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('quickSaleModal')">&times;</span>
+        <h2>Penjualan Cepat</h2>
+        <form id="quickSaleForm">
+            <div class="form-group">
+                <label>Pilih Menu</label>
+                <select id="quickMenuSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Porsi</label>
+                <input type="number" id="quickPorsi" value="1" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Catatan (Opsional)</label>
+                <input type="text" id="catatanPenjualan" placeholder="Contoh: Meja 1, Takeaway, dll">
+            </div>
+            <button type="submit" class="btn btn-success">Proses Penjualan</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Data Storage
+let bahanBaku = JSON.parse(localStorage.getItem('bahanBaku')) || [];
+let menuList = JSON.parse(localStorage.getItem('menuList')) || [
+    {
+        id: 1,
+        nama: 'Pecel Ayam Komplit',
+        harga: 25000,
+        bahan: ['Ayam', 'Nasi', 'Sambal', 'Lalapan', 'Tahu', 'Tempe'],
+        takaran: [0.25, 1, 0.15, 1, 1, 1]
+    },
+    {
+        id: 2,
+        nama: 'Pecel Lele Komplit',
+        harga: 22000,
+        bahan: ['Lele', 'Nasi', 'Sambal', 'Lalapan', 'Tahu', 'Tempe'],
+        takaran: [1, 1, 0.15, 1, 1, 1]
+    },
+    {
+        id: 3,
+        nama: 'Ayam Goreng Sambal',
+        harga: 20000,
+        bahan: ['Ayam', 'Nasi', 'Sambal'],
+        takaran: [0.25, 1, 0.1]
+    }
+];
+let penjualan = JSON.parse(localStorage.getItem('penjualan')) || [];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    renderBahanTable();
+    renderMenuList();
+    renderPenjualanTable();
+    updateStats();
+    updateSelectOptions();
+    
+    // Form Submissions
+    document.getElementById('bahanForm').addEventListener('submit', handleBahanSubmit);
+    document.getElementById('menuForm').addEventListener('submit', handleMenuSubmit);
+    document.getElementById('hppForm').addEventListener('submit', handleHPPCalculate);
+    document.getElementById('quickSaleForm').addEventListener('submit', handleQuickSale);
+});
+
+// Bahan Baku Functions
+function handleBahanSubmit(e) {
+    e.preventDefault();
+    
+    const nama = document.getElementById('namaBahan').value;
+    const jumlah = parseFloat(document.getElementById('jumlahBahan').value);
+    const satuan = document.getElementById('satuanBahan').value;
+    const harga = parseFloat(document.getElementById('hargaBahan').value);
+    
+    const bahan = {
+        id: Date.now(),
+        nama,
+        jumlah,
+        satuan,
+        harga,
+        hargaPerUnit: harga / jumlah,
+        tanggal: new Date().toLocaleDateString('id-ID')
+    };
+    
+    bahanBaku.push(bahan);
+    saveData();
+    renderBahanTable();
+    updateSelectOptions();
+    
+    showAlert('Bahan baku berhasil ditambahkan!', 'success');
+    e.target.reset();
+}
+
+function renderBahanTable() {
+    const tbody = document.getElementById('bahanTable');
+    tbody.innerHTML = '';
+    
+    bahanBaku.forEach(bahan => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong>${bahan.nama}</strong></td>
+            <td>${bahan.jumlah}</td>
+            <td>${bahan.satuan}</td>
+            <td>Rp ${formatRupiah(bahan.hargaPerUnit)}</td>
+            <td>Rp ${formatRupiah(bahan.harga)}</td>
+            <td>
+                <button class="edit-btn" onclick="editBahan(${bahan.id})">Edit</button>
+                <button class="delete-btn" onclick="deleteBahan(${bahan.id})">Hapus</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function deleteBahan(id) {
+    if(confirm('Yakin ingin menghapus bahan ini?')) {
+        bahanBaku = bahanBaku.filter(b => b.id !== id);
+        saveData();
+        renderBahanTable();
+        updateSelectOptions();
+        showAlert('Bahan berhasil dihapus', 'success');
+    }
+}
+
+// Menu Functions
+function handleMenuSubmit(e) {
+    e.preventDefault();
+    
+    const nama = document.getElementById('namaMenu').value;
+    const harga = parseFloat(document.getElementById('hargaJual').value);
+    const bahan = document.getElementById('bahanMenu').value.split(',').map(b => b.trim());
+    const takaran = document.getElementById('takaranMenu').value.split(',').map(t => parseFloat(t.trim()));
+    
+    if(bahan.length !== takaran.length) {
+        showAlert('Jumlah bahan dan takaran harus sama!', 'danger');
+        return;
+    }
+    
+    const menu = {
+        id: Date.now(),
+        nama,
+        harga,
+        bahan,
+        takaran
+    };
+    
+    menuList.push(menu);
+    saveData();
+    renderMenuList();
+    updateSelectOptions();
+    closeModal('menuModal');
+    showAlert('Menu berhasil ditambahkan!', 'success');
+    e.target.reset();
+}
+
+function renderMenuList() {
+    const container = document.getElementById('menuList');
+    container.innerHTML = '';
+    
+    menuList.forEach(menu => {
+        const hpp = calculateHPP(menu);
+        const profit = menu.harga - hpp;
+        const margin = ((profit / menu.harga) * 100).toFixed(1);
+        
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        div.innerHTML = `
+            <div class="menu-icon">🍽️</div>
+            <div class="menu-details" style="flex: 1;">
+                <h4>${menu.nama}</h4>
+                <p>HPP: Rp ${formatRupiah(hpp)} | Jual: <span class="price-tag">Rp ${formatRupiah(menu.harga)}</span></p>
+                <p style="font-size: 0.85em; margin-top: 5px;">
+                    Margin: <span class="${profit > 0 ? 'profit-positive' : 'profit-negative'}">${margin}%</span> | 
+                    Untung: Rp ${formatRupiah(profit)}
+                </p>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function calculateHPP(menu) {
+    let totalHPP = 0;
+    menu.bahan.forEach((bahanNama, index) => {
+        const bahan = bahanBaku.find(b => b.nama.toLowerCase() === bahanNama.toLowerCase());
+        if(bahan) {
+            totalHPP += bahan.hargaPerUnit * menu.takaran[index];
+        }
+    });
+    return totalHPP;
+}
+
+// HPP & Penjualan Functions
+function handleHPPCalculate(e) {
+    e.preventDefault();
+    
+    const menuId = parseInt(document.getElementById('menuSelect').value);
+    const porsi = parseInt(document.getElementById('porsiTerjual').value);
+    
+    const menu = menuList.find(m => m.id === menuId);
+    if(!menu) return;
+    
+    const hppPerPorsi = calculateHPP(menu);
+    const totalHPP = hppPerPorsi * porsi;
+    const totalJual = menu.harga * porsi;
+    const profit = totalJual - totalHPP;
+    
+    const transaksi = {
+        id: Date.now(),
+        waktu: new Date().toLocaleString('id-ID'),
+        menu: menu.nama,
+        porsi,
+        hppPerPorsi,
+        hargaJual: menu.harga,
+        totalHPP,
+        totalJual,
+        profit,
+        catatan: '-'
+    };
+    
+    penjualan.push(transaksi);
+    saveData();
+    renderPenjualanTable();
+    updateStats();
+    
+    showAlert(`Transaksi berhasil! Keuntungan: Rp ${formatRupiah(profit)}`, 'success');
+    e.target.reset();
+}
+
+function handleQuickSale(e) {
+    e.preventDefault();
+    
+    const menuId = parseInt(document.getElementById('quickMenuSelect').value);
+    const porsi = parseInt(document.getElementById('quickPorsi').value);
+    const catatan = document.getElementById('catatanPenjualan').value;
+    
+    const menu = menuList.find(m => m.id === menuId);
+    if(!menu) return;
+    
+    const hppPerPorsi = calculateHPP(menu);
+    const totalHPP = hppPerPorsi * porsi;
+    const totalJual = menu.harga * porsi;
+    const profit = totalJual - totalHPP;
+    
+    const transaksi = {
+        id: Date.now(),
+        waktu: new Date().toLocaleString('id-ID'),
+        menu: menu.nama,
+        porsi,
+        hppPerPorsi,
+        hargaJual: menu.harga,
+        totalHPP,
+        totalJual,
+        profit,
+        catatan
+    };
+    
+    penjualan.push(transaksi);
+    saveData();
+    renderPenjualanTable();
+    updateStats();
+    closeModal('quickSaleModal');
+    
+    showAlert(`Penjualan cepat berhasil! +Rp ${formatRupiah(totalJual)}`, 'success');
+    e.target.reset();
+}
+
+function renderPenjualanTable() {
+    const tbody = document.getElementById('penjualanTable');
+    tbody.innerHTML = '';
+    
+    // Sort by newest first
+    const sorted = [...penjualan].reverse();
+    
+    sorted.forEach(jual => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${jual.waktu}</td>
+            <td><strong>${jual.menu}</strong></td>
+            <td>${jual.porsi}</td>
+            <td>Rp ${formatRupiah(jual.hppPerPorsi)}</td>
+            <td>Rp ${formatRupiah(jual.hargaJual)}</td>
+            <td>Rp ${formatRupiah(jual.totalHPP)}</td>
+            <td>Rp ${formatRupiah(jual.totalJual)}</td>
+            <td class="${jual.profit >= 0 ? 'profit-positive' : 'profit-negative'}">
+                Rp ${formatRupiah(jual.profit)}
+            </td>
+            <td>
+                <button class="delete-btn" onclick="deletePenjualan(${jual.id})">Hapus</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function deletePenjualan(id) {
+    if(confirm('Yakin ingin menghapus transaksi ini?')) {
+        penjualan = penjualan.filter(p => p.id !== id);
+        saveData();
+        renderPenjualanTable();
+        updateStats();
+        showAlert('Transaksi dihapus', 'success');
+    }
+}
+
+// Statistics Functions
+function updateStats() {
+    const totalRev = penjualan.reduce((sum, p) => sum + p.totalJual, 0);
+    const totalCost = penjualan.reduce((sum, p) => sum + p.totalHPP, 0);
+    const totalProf = totalRev - totalCost;
+    const margin = totalRev > 0 ? ((totalProf / totalRev) * 100).toFixed(1) : 0;
+    
+    document.getElementById('totalRevenue').textContent = `Rp ${formatRupiah(totalRev)}`;
+    document.getElementById('totalCost').textContent = `Rp ${formatRupiah(totalCost)}`;
+    document.getElementById('totalProfit').textContent = `Rp ${formatRupiah(totalProf)}`;
+    document.getElementById('profitMargin').textContent = `${margin}%`;
+    
+    const progressBar = document.getElementById('profitProgress');
+    progressBar.style.width = `${Math.max(0, Math.min(100, margin))}%`;
+    
+    if(margin < 20) {
+        progressBar.style.background = 'linear-gradient(90deg, #e74c3c, #c0392b)';
+    } else if(margin < 40) {
+        progressBar.style.background = 'linear-gradient(90deg, #f39c12, #e67e22)';
+    } else {
+        progressBar.style.background = 'linear-gradient(90deg, #27ae60, #229954)';
+    }
+}
+
+// Utility Functions
+function updateSelectOptions() {
+    const selects = ['menuSelect', 'quickMenuSelect'];
+    selects.forEach(selectId => {
+        const select = document.getElementById(selectId);
+        if(!select) return;
+        
+        select.innerHTML = '';
+        menuList.forEach(menu => {
+            const option = document.createElement('option');
+            option.value = menu.id;
+            option.textContent = `${menu.nama} - Rp ${formatRupiah(menu.harga)}`;
+            select.appendChild(option);
+        });
+    });
+}
+
+function formatRupiah(angka) {
+    return new Intl.NumberFormat('id-ID').format(Math.round(angka));
+}
+
+function saveData() {
+    localStorage.setItem('bahanBaku', JSON.stringify(bahanBaku));
+    localStorage.setItem('menuList', JSON.stringify(menuList));
+    localStorage.setItem('penjualan', JSON.stringify(penjualan));
+}
+
+function showAlert(message, type) {
+    const container = document.getElementById('alertContainer');
+    const alert = document.createElement('div');
+    alert.className = `alert alert-${type}`;
+    alert.textContent = message;
+    alert.style.display = 'block';
+    
+    container.appendChild(alert);
+    
+    setTimeout(() => {
+        alert.remove();
+    }, 3000);
+}
+
+function switchTab(tabName) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    
+    event.target.classList.add('active');
+    document.getElementById(tabName + 'Tab').classList.add('active');
+}
+
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = 'block';
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+function editBahan(id) {
+    const bahan = bahanBaku.find(b => b.id === id);
+    if(!bahan) return;
+    
+    const newNama = prompt('Nama Bahan:', bahan.nama);
+    const newJumlah = prompt('Jumlah:', bahan.jumlah);
+    const newHarga = prompt('Harga Total:', bahan.harga);
+    
+    if(newNama && newJumlah && newHarga) {
+        bahan.nama = newNama;
+        bahan.jumlah = parseFloat(newJumlah);
+        bahan.harga = parseFloat(newHarga);
+        bahan.hargaPerUnit = bahan.harga / bahan.jumlah;
+        saveData();
+        renderBahanTable();
+        renderMenuList();
+        showAlert('Bahan berhasil diupdate!', 'success');
+    }
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if(event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>
